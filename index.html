@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jagannath Kitchen</title>
+    <title>Jagannath Kitchen - Menu & Ordering</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #121212; color: #f5f5f5; padding: 20px; }
@@ -69,6 +69,22 @@
         .add-btn { background: #d4af37; color: #121212; border: none; padding: 8px 18px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.2s; }
         .add-btn:hover { background: #e5c158; }
 
+        /* Contact Us Call Button for Special Menu */
+        .contact-btn { 
+            background: #25d366; 
+            color: #ffffff; 
+            border: none; 
+            padding: 8px 14px; 
+            font-weight: bold; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            text-decoration: none; 
+            display: inline-block;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .contact-btn:hover { background: #1eb954; }
+
         .card-qty-btn { 
             display: inline-flex; 
             align-items: center; 
@@ -115,13 +131,82 @@
     <!-- HEADER -->
     <div class="header">
         <div class="header-title-container">
-            <img src="c:\Users\RUPAM GHOSH\Desktop\download.jpeg" alt="Jagannath Logo" class="logo-img">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7PIoEzS64ksn6yHFfeSVJz_EO72l6uJc6sbk_YrAEQg&s=10" alt="Jagannath Logo" class="logo-img">
             <h1>JAGANNATH KITCHEN</h1>
         </div>
         <div class="phone-no">Ph. No. - 6290831396</div>
         <div class="badge-container">
             <span class="pill-badge badge-red">ORDER BEFORE 12 hrs.</span>
             <span class="pill-badge badge-blue">📍 DELIVERY: BALLY & BELUR</span>
+        </div>
+    </div>
+
+    <!-- SPECIAL MENU SECTION -->
+    <div class="section-header">SPECIAL MENU</div>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div>
+                <h3>Veg Fried Rice + Alur Dum</h3>
+                <p>Delicious Chinese style veg fried rice served with spicy Alur Dum</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹110</span>
+                <div class="btn-container">
+                    <a href="tel:6290831396" class="contact-btn">📞 CONTACT US</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div>
+                <h3>Veg Fried Rice</h3>
+                <p>Flavorful rice cooked with fresh mixed vegetables</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹90</span>
+                <div class="btn-container">
+                    <a href="tel:6290831396" class="contact-btn">📞 CONTACT US</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div>
+                <h3>Veg Fried Rice + Chilli Chicken</h3>
+                <p>Veg Fried Rice served with 4 Pcs succulent Chilli Chicken</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹170</span>
+                <div class="btn-container">
+                    <a href="tel:6290831396" class="contact-btn">📞 CONTACT US</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div>
+                <h3>Chicken Kosha</h3>
+                <p>Rich and spicy Bengali style Chicken Kosha (4 Pcs)</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹120</span>
+                <div class="btn-container">
+                    <a href="tel:6290831396" class="contact-btn">📞 CONTACT US</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div>
+                <h3>Chilli Chicken</h3>
+                <p>Indo-Chinese gravy Chilli Chicken (5 Pcs)</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹110</span>
+                <div class="btn-container">
+                    <a href="tel:6290831396" class="contact-btn">📞 CONTACT US</a>
+                </div>
+            </div>
         </div>
     </div>
 
