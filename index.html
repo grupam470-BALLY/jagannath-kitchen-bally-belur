@@ -4,129 +4,286 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jagannath Kitchen - Menu & Ordering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #121212; color: #f5f5f5; padding: 20px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
         
-        .container { max-width: 900px; margin: 0 auto; background: #1a1a1a; padding: 25px; border-radius: 12px; border: 1px solid #333; }
-        
+        body { 
+            background: linear-gradient(135deg, #1c1917 0%, #292524 100%); 
+            color: #f5f5f4; 
+            min-height: 100vh;
+            padding: 20px 10px;
+        }
+
+        /* ---------------- LANDING PAGE STYLES ---------------- */
+        #welcome-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 85vh;
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(28, 25, 23, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            max-width: 700px;
+            margin: 20px auto;
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 3px solid #f59e0b;
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
+            margin-bottom: 25px;
+            object-fit: cover;
+            background: #000;
+        }
+
+        .welcome-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #f59e0b;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .welcome-sub {
+            font-size: 16px;
+            color: #d6d3d1;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .explore-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #1c1917;
+            font-size: 18px;
+            font-weight: 700;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(245, 158, 11, 0.6);
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+
+        /* ---------------- MAIN MENU PAGE ---------------- */
+        #menu-page {
+            display: none; /* Initially Hidden */
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: rgba(30, 27, 24, 0.95); 
+            padding: 30px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(245, 158, 11, 0.2); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
         /* HEADER DESIGN */
-        .header { text-align: center; padding: 20px 10px; margin-bottom: 25px; }
+        .header { text-align: center; padding-bottom: 20px; margin-bottom: 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
         .header-title-container { display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 12px; }
         
         .logo-img { 
-            width: 70px; 
-            height: 70px; 
+            width: 65px; 
+            height: 65px; 
             border-radius: 50%; 
-            border: 2px solid #ffd700; 
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            border: 2px solid #f59e0b; 
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
             object-fit: cover;
             background-color: #000;
         }
 
         .header h1 { 
-            color: #ffd700; 
+            color: #f59e0b; 
+            font-family: 'Playfair Display', serif;
             font-size: 32px; 
-            font-weight: 800; 
+            font-weight: 700; 
             letter-spacing: 1.5px; 
             text-transform: uppercase;
         }
 
         .phone-no { 
-            font-size: 20px; 
-            font-weight: bold; 
-            color: #ffffff; 
-            margin-bottom: 18px; 
+            font-size: 18px; 
+            font-weight: 600; 
+            color: #e7e5e4; 
+            margin-bottom: 15px; 
         }
 
         .badge-container { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
         .pill-badge { 
-            padding: 8px 20px; 
+            padding: 8px 18px; 
             border-radius: 25px; 
-            font-size: 13px; 
-            font-weight: bold; 
+            font-size: 12px; 
+            font-weight: 700; 
             color: #fff; 
             display: inline-flex; 
             align-items: center; 
             gap: 5px;
             letter-spacing: 0.5px;
         }
-        .badge-red { background-color: #ff3b30; }
-        .badge-blue { background-color: #2b88c4; }
+        .badge-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .badge-blue { background: linear-gradient(135deg, #0284c7, #0369a1); }
 
-        .section-header { color: #d4af37; font-size: 22px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #d4af37; padding-bottom: 8px; margin: 25px 0 15px 0; }
+        .section-header { 
+            color: #f59e0b; 
+            font-size: 20px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            border-bottom: 2px solid #f59e0b; 
+            padding-bottom: 8px; 
+            margin: 30px 0 20px 0; 
+        }
         
         /* Menu Grid & Cards */
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
-        .menu-card { background: #242424; border: 1px solid #383838; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; min-height: 140px; }
-        .menu-card h3 { color: #d4af37; font-size: 18px; margin-bottom: 6px; }
-        .menu-card p { color: #aaa; font-size: 13px; margin-bottom: 12px; flex-grow: 1; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+        .menu-card { 
+            background: #282523; 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            border-radius: 14px; 
+            padding: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            min-height: 150px; 
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .menu-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+        .menu-card h3 { color: #f59e0b; font-size: 17px; margin-bottom: 6px; font-weight: 600; }
+        .menu-card p { color: #a8a29e; font-size: 13px; margin-bottom: 12px; flex-grow: 1; line-height: 1.4; }
         .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-        .price { font-size: 20px; font-weight: bold; color: #fff; }
+        .price { font-size: 20px; font-weight: 700; color: #fafaf9; }
 
         /* Dynamic Add/Qty Button on Cards */
         .btn-container { min-width: 90px; text-align: right; }
-        .add-btn { background: #d4af37; color: #121212; border: none; padding: 8px 18px; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.2s; }
-        .add-btn:hover { background: #e5c158; }
+        .add-btn { 
+            background: linear-gradient(135deg, #f59e0b, #d97706); 
+            color: #1c1917; 
+            border: none; 
+            padding: 8px 18px; 
+            font-weight: 700; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: 0.2s; 
+        }
+        .add-btn:hover { opacity: 0.9; }
 
         /* Contact Us Call Button for Special Menu */
         .contact-btn { 
-            background: #25d366; 
+            background: linear-gradient(135deg, #10b981, #059669); 
             color: #ffffff; 
             border: none; 
             padding: 8px 14px; 
-            font-weight: bold; 
-            border-radius: 6px; 
+            font-weight: 700; 
+            border-radius: 8px; 
             cursor: pointer; 
             text-decoration: none; 
             display: inline-block;
-            font-size: 13px;
+            font-size: 12px;
             transition: 0.2s;
         }
-        .contact-btn:hover { background: #1eb954; }
 
         .card-qty-btn { 
             display: inline-flex; 
             align-items: center; 
             justify-content: space-between; 
-            background: #d4af37; 
-            color: #121212; 
-            border-radius: 6px; 
+            background: #f59e0b; 
+            color: #1c1917; 
+            border-radius: 8px; 
             padding: 4px 8px; 
-            font-weight: bold; 
+            font-weight: 700; 
             width: 90px;
         }
         .card-qty-btn button { 
             background: transparent; 
             border: none; 
-            color: #121212; 
+            color: #1c1917; 
             font-size: 16px; 
-            font-weight: bold; 
+            font-weight: 700; 
             cursor: pointer; 
             padding: 0 5px; 
         }
 
         /* Cart Section */
-        .cart-section { background: #222; border: 1px solid #d4af37; border-radius: 10px; padding: 20px; margin-top: 30px; }
-        .cart-header { font-size: 20px; color: #d4af37; font-weight: bold; margin-bottom: 15px; border-bottom: 1px solid #444; padding-bottom: 8px; }
-        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #333; }
-        .cart-item-name { font-weight: 600; font-size: 15px; }
+        .cart-section { 
+            background: #23201e; 
+            border: 1px solid #f59e0b; 
+            border-radius: 14px; 
+            padding: 22px; 
+            margin-top: 35px; 
+        }
+        .cart-header { font-size: 20px; color: #f59e0b; font-weight: 700; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .cart-item-name { font-weight: 600; font-size: 15px; color: #f5f5f4; }
         .qty-controls { display: flex; align-items: center; gap: 8px; }
-        .qty-btn { background: #333; color: #fff; border: 1px solid #555; width: 28px; height: 28px; border-radius: 4px; font-size: 16px; cursor: pointer; }
-        .cart-total { display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; color: #d4af37; margin-top: 15px; padding-top: 10px; border-top: 2px dashed #444; }
+        .qty-btn { background: #34302c; color: #fff; border: 1px solid #57534e; width: 28px; height: 28px; border-radius: 6px; font-size: 16px; cursor: pointer; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; color: #f59e0b; margin-top: 15px; padding-top: 12px; border-top: 2px dashed rgba(245, 158, 11, 0.4); }
 
         /* Form Details */
-        .customer-form { margin-top: 25px; }
-        label { font-weight: 600; display: block; margin-top: 15px; color: #ddd; font-size: 14px; }
-        input, select, textarea { width: 100%; padding: 12px; margin-top: 6px; background: #2a2a2a; color: #fff; border: 1px solid #444; border-radius: 6px; font-size: 14px; }
+        .customer-form { margin-top: 30px; }
+        label { font-weight: 600; display: block; margin-top: 15px; color: #d6d3d1; font-size: 14px; }
+        input, select, textarea { 
+            width: 100%; 
+            padding: 12px 15px; 
+            margin-top: 6px; 
+            background: #282523; 
+            color: #fff; 
+            border: 1px solid #44403c; 
+            border-radius: 8px; 
+            font-size: 14px; 
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #f59e0b;
+        }
         
-        .submit-btn { width: 100%; background: #d4af37; color: #121212; border: none; padding: 15px; margin-top: 25px; font-size: 18px; font-weight: bold; border-radius: 6px; cursor: pointer; }
-        .submit-btn:hover { background: #b89528; }
+        .submit-btn { 
+            width: 100%; 
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); 
+            color: #1c1917; 
+            border: none; 
+            padding: 16px; 
+            margin-top: 25px; 
+            font-size: 18px; 
+            font-weight: 700; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: 0.2s;
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+        .submit-btn:hover { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); }
     </style>
 </head>
 <body>
 
-<div class="container">
+<!-- 1. LANDING / WELCOME PAGE -->
+<div id="welcome-page">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7PIoEzS64ksn6yHFfeSVJz_EO72l6uJc6sbk_YrAEQg&s=10" alt="Jagannath Logo" class="welcome-logo">
+    <h1 class="welcome-title">WELCOME TO JAGANNATH KITCHEN</h1>
+    <p class="welcome-sub">Delicious home-style food delivered hot and fresh at Bally & Belur!</p>
+    <button class="explore-btn" onclick="openMenu()">EXPLORE OUR MENU ➔</button>
+</div>
+
+<!-- 2. MAIN MENU & ORDERING PAGE -->
+<div id="menu-page">
     
     <!-- HEADER -->
     <div class="header">
@@ -292,6 +449,62 @@
         </div>
     </div>
 
+    <!-- EXTRA SECTION -->
+    <div class="section-header">EXTRA ITEMS</div>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div>
+                <h3>Egg Kosha</h3>
+                <p>Delicious spicy egg kosha</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹15</span>
+                <div class="btn-container" id="btn-Egg Kosha">
+                    <button class="add-btn" onclick="addToCart('Egg Kosha', 15)">+ ADD</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div>
+                <h3>Egg Boil</h3>
+                <p>Fresh boiled egg</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹10</span>
+                <div class="btn-container" id="btn-Egg Boil">
+                    <button class="add-btn" onclick="addToCart('Egg Boil', 10)">+ ADD</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div>
+                <h3>Egg Omlet</h3>
+                <p>Hot fried egg omlet</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹20</span>
+                <div class="btn-container" id="btn-Egg Omlet">
+                    <button class="add-btn" onclick="addToCart('Egg Omlet', 20)">+ ADD</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-card">
+            <div>
+                <h3>Fish</h3>
+                <p>1 Piece fried/curry fish</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹40</span>
+                <div class="btn-container" id="btn-Fish">
+                    <button class="add-btn" onclick="addToCart('Fish', 40)">+ ADD</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- DINNER SECTION -->
     <div class="section-header">DINNER MENU</div>
     <div class="menu-grid">
@@ -359,6 +572,19 @@
                 </div>
             </div>
         </div>
+
+        <div class="menu-card">
+            <div>
+                <h3>Tarka</h3>
+                <p>Delicious cooked tarka curry</p>
+            </div>
+            <div class="card-bottom">
+                <span class="price">₹60</span>
+                <div class="btn-container" id="btn-Tarka">
+                    <button class="add-btn" onclick="addToCart('Tarka', 60)">+ ADD</button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- ORDER FORM & CART -->
@@ -367,7 +593,7 @@
         <div class="cart-section">
             <div class="cart-header">🛒 Your Selected Cart</div>
             <div id="cart-list">
-                <p style="color: #888; font-style: italic;">No items added to cart yet. Click '+ ADD' on any item above.</p>
+                <p style="color: #a8a29e; font-style: italic;">No items added to cart yet. Click '+ ADD' on any item above.</p>
             </div>
             
             <div class="cart-total">
@@ -402,8 +628,15 @@
     </form>
 </div>
 
-<!-- CART & BUTTON TOGGLE JAVASCRIPT LOGIC -->
+<!-- CART & PAGE TOGGLE JAVASCRIPT LOGIC -->
 <script>
+    // Toggle Page Logic
+    function openMenu() {
+        document.getElementById('welcome-page').style.display = 'none';
+        document.getElementById('menu-page').style.display = 'block';
+        window.scrollTo(0, 0);
+    }
+
     let cart = {};
 
     function addToCart(name, price) {
@@ -436,8 +669,16 @@
         let orderSummary = '';
 
         // Update All Card Buttons (Show +ADD or - QTY +)
-        const allItems = ['Veg Thali', 'Special Veg Thali', 'Egg Thali', 'Fish Thali', 'Chicken Thali', 'Extra Tarkari', 'Roti', 'Luchi', 'Paratha', 'Aloor Dum', 'Ghugni'];
-        const prices = { 'Veg Thali':80, 'Special Veg Thali':90, 'Egg Thali':90, 'Fish Thali':120, 'Chicken Thali':150, 'Extra Tarkari':20, 'Roti':5, 'Luchi':6, 'Paratha':10, 'Aloor Dum':25, 'Ghugni':30 };
+        const allItems = [
+            'Veg Thali', 'Special Veg Thali', 'Egg Thali', 'Fish Thali', 'Chicken Thali', 'Extra Tarkari',
+            'Egg Kosha', 'Egg Boil', 'Egg Omlet', 'Fish',
+            'Roti', 'Luchi', 'Paratha', 'Aloor Dum', 'Ghugni', 'Tarka'
+        ];
+        const prices = { 
+            'Veg Thali':80, 'Special Veg Thali':90, 'Egg Thali':90, 'Fish Thali':120, 'Chicken Thali':150, 'Extra Tarkari':20,
+            'Egg Kosha':15, 'Egg Boil':10, 'Egg Omlet':20, 'Fish':40,
+            'Roti':5, 'Luchi':6, 'Paratha':10, 'Aloor Dum':25, 'Ghugni':30, 'Tarka':60 
+        };
 
         allItems.forEach(item => {
             const btnContainer = document.getElementById(`btn-${item}`);
@@ -461,7 +702,7 @@
         const keys = Object.keys(cart);
 
         if (keys.length === 0) {
-            cartList.innerHTML = '<p style="color: #888; font-style: italic;">No items added to cart yet. Click \'+ ADD\' on any item above.</p>';
+            cartList.innerHTML = '<p style="color: #a8a29e; font-style: italic;">No items added to cart yet. Click \'+ ADD\' on any item above.</p>';
             totalPriceEl.innerText = '₹0';
             hiddenOrderDetails.value = '';
             hiddenTotalBill.value = '₹0';
@@ -478,13 +719,13 @@
             itemDiv.innerHTML = `
                 <div>
                     <div class="cart-item-name">${item}</div>
-                    <div style="font-size: 12px; color: #aaa;">₹${cart[item].price} each</div>
+                    <div style="font-size: 12px; color: #a8a29e;">₹${cart[item].price} each</div>
                 </div>
                 <div class="qty-controls">
                     <button type="button" onclick="changeQty('${item}', -1)" class="qty-btn">-</button>
                     <span style="font-weight: bold; width: 20px; text-align: center;">${cart[item].qty}</span>
                     <button type="button" onclick="changeQty('${item}', 1)" class="qty-btn">+</button>
-                    <span style="margin-left: 10px; font-weight: bold; width: 50px; text-align: right;">₹${itemTotal}</span>
+                    <span style="margin-left: 10px; font-weight: bold; width: 50px; text-align: right; color: #f59e0b;">₹${itemTotal}</span>
                 </div>
             `;
             cartList.appendChild(itemDiv);
